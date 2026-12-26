@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      (function () {
+        try {
+          var savedScheme = localStorage.getItem('karlo-color-scheme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.content =
+              savedScheme === 'light' || savedScheme === 'dark'
+                ? savedScheme
+                : savedScheme === 'system'
+                  ? 'light dark'
+                  : 'dark';
+          }
+          var prefsRaw = localStorage.getItem('karlo-a11y-prefs');
+          if (prefsRaw) {
+            var prefs = JSON.parse(prefsRaw);
+            var root = document.documentElement;
+            if (prefs.fontScale) root.dataset.fontScale = prefs.fontScale;
+            if (prefs.reducedMotion) root.dataset.reducedMotion = prefs.reducedMotion;
+            if (prefs.highContrast) root.dataset.highContrast = 'true';
+            if (prefs.readableFont) root.dataset.readableFont = 'true';
+          }
+        } catch (e) {
+          /* ignore storage failures */
+        }
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%230c0c0c' stroke='%23e5d3b3' stroke-width='1.5'/%3E%3Cpath d='M13.5 14L9.5 18L13.5 22M22.5 14L26.5 18L22.5 22M19.8 12.5L16.2 23.5' fill='none' stroke='%23e5d3b3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>Personal Portfolio — Jian Karlo Alatiit</title>
+    <meta
+      name="description"
+      content="Portfolio of Jian Karlo Huertas Alatiit — BS Information Technology student building full-stack web apps, interactive systems, and accessible interfaces."
+    />
+    <meta name="author" content="Jian Karlo Huertas Alatiit" />
+    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+
+    <!-- Open Graph / Social Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Personal Portfolio — Jian Karlo Alatiit" />
+    <meta
+      property="og:description"
+      content="BS Information Technology student at PUP Biñan showcasing full-stack web apps, interactive C# systems, technical skills, and built-in accessibility controls."
+    />
+    <meta property="og:image" content="/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Personal Portfolio of Jian Karlo Alatiit — Monochrome & Bone editorial showcase" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Personal Portfolio — Jian Karlo Alatiit" />
+    <meta
+      name="twitter:description"
+      content="BS Information Technology student building full-stack web apps and structured software systems."
+    />
+    <meta name="twitter:image" content="/og-preview.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
