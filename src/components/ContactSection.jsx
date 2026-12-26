@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, Phone, Send } from 'lucide-react';
 import { profile } from '../data/portfolioData';
-import { isSupabaseConfigured, submitContactMessage } from '../lib/supabaseClient';
+import { submitContactMessage } from '../lib/supabaseClient';
 import { FacebookLogo, GitHubLogo, GmailLogo, InstagramLogo } from './BrandLogos';
 import { MaskedLine, Reveal } from './Reveal';
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formKey, setFormKey] = useState(0);
   const [status, setStatus] = useState({ state: 'idle', text: '' });
   const [copiedField, setCopiedField] = useState(null); // 'email' | 'phone' | null
 
@@ -28,6 +29,7 @@ export default function ContactSection() {
     if (res.ok) {
       setStatus({ state: 'success', text: res.message });
       setForm({ name: '', email: '', subject: '', message: '' });
+      setFormKey((k) => k + 1);
     } else {
       setStatus({ state: 'error', text: res.message });
     }
@@ -186,16 +188,13 @@ export default function ContactSection() {
         {/* Right: Contact form wired to Supabase */}
         <Reveal delay={0.14} className="lg:col-span-7">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 sm:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
+            <div className="mb-6 border-b border-[var(--border-subtle)] pb-4">
               <h3 className="font-display m-0 text-lg font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
                 Send a Message
               </h3>
-              <span className="text-xs text-[var(--text-muted)]">
-                {isSupabaseConfigured ? 'Connected to Supabase' : 'Supabase Preview Mode'}
-              </span>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form key={formKey} onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label

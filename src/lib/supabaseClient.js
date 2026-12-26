@@ -16,8 +16,7 @@ export async function submitContactMessage(payload) {
     return {
       ok: true,
       mode: 'local-preview',
-      message:
-        'Preview mode active: Supabase keys are not set in .env yet, so your message was validated locally.',
+      message: 'Message received (preview mode).',
     };
   }
 
@@ -41,6 +40,6 @@ export async function submitContactMessage(payload) {
   return {
     ok: true,
     mode: 'supabase',
-    message: 'Your message was sent and saved to Supabase.',
+    message: 'Message sent! Thank you for reaching out.',
   };
 }
